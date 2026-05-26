@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" role="img" aria-labelledby="title desc">
+  <title id="title">Sinusoidal positional encoding</title>
+  <desc id="desc">Token embeddings are added to sinusoidal position vectors before entering the transformer stack.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#334155"/>
+    </marker>
+    <style>
+      text { font-family: Arial, sans-serif; fill: #111827; }
+      .box { fill: #f8fafc; stroke: #334155; stroke-width: 2; rx: 10; }
+      .pos { fill: #fef3c7; stroke: #b45309; stroke-width: 2; rx: 10; }
+      .sum { fill: #ecfdf5; stroke: #047857; stroke-width: 2; }
+      .grid { stroke: #cbd5e1; stroke-width: 1; }
+      .wave1 { stroke: #0369a1; stroke-width: 3; fill: none; }
+      .wave2 { stroke: #dc2626; stroke-width: 3; fill: none; }
+      .arrow { stroke: #334155; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .label { font-size: 18px; font-weight: 700; }
+      .small { font-size: 14px; }
+      .tiny { font-size: 12px; fill: #475569; }
+    </style>
+  </defs>
+
+  <text x="450" y="32" text-anchor="middle" class="label">Positional Encoding</text>
+
+  <rect x="45" y="82" width="170" height="70" class="box"/>
+  <text x="130" y="112" text-anchor="middle" class="small">Token Embedding</text>
+  <text x="130" y="132" text-anchor="middle" class="tiny">word identity</text>
+
+  <rect x="45" y="240" width="170" height="85" class="pos"/>
+  <text x="130" y="272" text-anchor="middle" class="small">Position Vector</text>
+  <text x="130" y="294" text-anchor="middle" class="tiny">sin and cos by index</text>
+
+  <circle cx="320" cy="200" r="32" class="sum"/>
+  <text x="320" y="207" text-anchor="middle" class="label">+</text>
+
+  <rect x="430" y="155" width="180" height="90" class="box"/>
+  <text x="520" y="192" text-anchor="middle" class="small">Input to Encoder</text>
+  <text x="520" y="214" text-anchor="middle" class="tiny">embedding + position</text>
+
+  <path d="M215 117 C260 117 260 200 288 200" class="arrow"/>
+  <path d="M215 282 C260 282 260 200 288 200" class="arrow"/>
+  <path d="M352 200 H430" class="arrow"/>
+
+  <rect x="675" y="80" width="175" height="250" fill="#ffffff" stroke="#334155" stroke-width="2" rx="8"/>
+  <text x="762" y="110" text-anchor="middle" class="small">Sinusoidal Pattern</text>
+
+  <line x1="700" y1="285" x2="825" y2="285" class="grid"/>
+  <line x1="700" y1="145" x2="700" y2="285" class="grid"/>
+  <line x1="725" y1="145" x2="725" y2="285" class="grid"/>
+  <line x1="750" y1="145" x2="750" y2="285" class="grid"/>
+  <line x1="775" y1="145" x2="775" y2="285" class="grid"/>
+  <line x1="800" y1="145" x2="800" y2="285" class="grid"/>
+  <line x1="825" y1="145" x2="825" y2="285" class="grid"/>
+
+  <path d="M700 215 C715 160 735 160 750 215 S785 270 800 215 S820 160 825 185" class="wave1"/>
+  <path d="M700 170 C725 250 750 250 775 170 S815 90 825 145" class="wave2"/>
+  <text x="760" y="310" text-anchor="middle" class="tiny">different frequencies encode order</text>
+
+  <text x="450" y="375" text-anchor="middle" class="small">PE(pos, 2i) = sin(pos / 10000^(2i / d_model)); PE(pos, 2i+1) = cos(pos / 10000^(2i / d_model))</text>
+</svg>

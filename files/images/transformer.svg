@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img" aria-labelledby="title desc">
+  <title id="title">Transformer encoder-decoder architecture</title>
+  <desc id="desc">Source tokens pass through embeddings and encoder layers. Target tokens pass through embeddings and decoder layers that attend to encoder outputs, then a linear layer and softmax produce output probabilities.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#334155"/>
+    </marker>
+    <style>
+      text { font-family: Arial, sans-serif; fill: #111827; }
+      .box { fill: #f8fafc; stroke: #334155; stroke-width: 2; rx: 10; }
+      .emb { fill: #fef3c7; stroke: #b45309; stroke-width: 2; rx: 10; }
+      .enc { fill: #e0f2fe; stroke: #0369a1; stroke-width: 2; rx: 10; }
+      .dec { fill: #ede9fe; stroke: #6d28d9; stroke-width: 2; rx: 10; }
+      .out { fill: #ecfdf5; stroke: #047857; stroke-width: 2; rx: 10; }
+      .arrow { stroke: #334155; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .cross { stroke: #6d28d9; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .label { font-size: 18px; font-weight: 700; }
+      .small { font-size: 14px; }
+      .tiny { font-size: 12px; fill: #475569; }
+    </style>
+  </defs>
+
+  <text x="480" y="36" text-anchor="middle" class="label">Transformer Sequence-to-Sequence Model</text>
+
+  <text x="245" y="82" text-anchor="middle" class="label">Encoder</text>
+  <text x="715" y="82" text-anchor="middle" class="label">Decoder</text>
+
+  <rect x="115" y="105" width="260" height="52" class="box"/>
+  <text x="245" y="137" text-anchor="middle" class="small">Source Token IDs</text>
+
+  <rect x="105" y="190" width="280" height="62" class="emb"/>
+  <text x="245" y="216" text-anchor="middle" class="small">Embedding + Positional Encoding</text>
+  <text x="245" y="236" text-anchor="middle" class="tiny">source sequence representation</text>
+
+  <rect x="115" y="290" width="260" height="90" class="enc"/>
+  <text x="245" y="320" text-anchor="middle" class="small">Encoder Layer x N</text>
+  <text x="245" y="343" text-anchor="middle" class="tiny">self-attention</text>
+  <text x="245" y="363" text-anchor="middle" class="tiny">feed forward + norms</text>
+
+  <rect x="115" y="420" width="260" height="58" class="out"/>
+  <text x="245" y="455" text-anchor="middle" class="small">Encoder Memory</text>
+
+  <rect x="585" y="105" width="260" height="52" class="box"/>
+  <text x="715" y="137" text-anchor="middle" class="small">Target Token IDs</text>
+
+  <rect x="575" y="190" width="280" height="62" class="emb"/>
+  <text x="715" y="216" text-anchor="middle" class="small">Embedding + Positional Encoding</text>
+  <text x="715" y="236" text-anchor="middle" class="tiny">shifted target sequence</text>
+
+  <rect x="585" y="290" width="260" height="112" class="dec"/>
+  <text x="715" y="319" text-anchor="middle" class="small">Decoder Layer x N</text>
+  <text x="715" y="342" text-anchor="middle" class="tiny">masked self-attention</text>
+  <text x="715" y="362" text-anchor="middle" class="tiny">cross-attention to encoder memory</text>
+  <text x="715" y="382" text-anchor="middle" class="tiny">feed forward + norms</text>
+
+  <rect x="615" y="450" width="200" height="55" class="out"/>
+  <text x="715" y="483" text-anchor="middle" class="small">Linear Projection</text>
+
+  <rect x="615" y="540" width="200" height="55" class="box"/>
+  <text x="715" y="573" text-anchor="middle" class="small">Token Probabilities</text>
+
+  <path d="M245 157 V190" class="arrow"/>
+  <path d="M245 252 V290" class="arrow"/>
+  <path d="M245 380 V420" class="arrow"/>
+
+  <path d="M715 157 V190" class="arrow"/>
+  <path d="M715 252 V290" class="arrow"/>
+  <path d="M715 402 V450" class="arrow"/>
+  <path d="M715 505 V540" class="arrow"/>
+
+  <path d="M375 449 C475 449 475 346 585 346" class="cross"/>
+  <text x="480" y="424" text-anchor="middle" class="tiny">K and V for cross-attention</text>
+</svg>

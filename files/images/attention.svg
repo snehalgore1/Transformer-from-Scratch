@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" role="img" aria-labelledby="title desc">
+  <title id="title">Multi-head attention block</title>
+  <desc id="desc">Queries, keys, and values are projected, split into heads, attended in parallel, concatenated, and projected to the output.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#334155"/>
+    </marker>
+    <style>
+      text { font-family: Arial, sans-serif; fill: #111827; }
+      .box { fill: #f8fafc; stroke: #334155; stroke-width: 2; rx: 10; }
+      .head { fill: #e0f2fe; stroke: #0369a1; stroke-width: 2; rx: 10; }
+      .proj { fill: #ecfdf5; stroke: #047857; stroke-width: 2; rx: 10; }
+      .arrow { stroke: #334155; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .label { font-size: 18px; font-weight: 700; }
+      .small { font-size: 14px; }
+      .tiny { font-size: 12px; fill: #475569; }
+    </style>
+  </defs>
+
+  <text x="450" y="32" text-anchor="middle" class="label">Multi-Head Attention</text>
+
+  <rect x="38" y="78" width="115" height="54" class="box"/>
+  <rect x="38" y="188" width="115" height="54" class="box"/>
+  <rect x="38" y="298" width="115" height="54" class="box"/>
+  <text x="95" y="111" text-anchor="middle" class="label">Q</text>
+  <text x="95" y="221" text-anchor="middle" class="label">K</text>
+  <text x="95" y="331" text-anchor="middle" class="label">V</text>
+
+  <rect x="220" y="78" width="130" height="54" class="proj"/>
+  <rect x="220" y="188" width="130" height="54" class="proj"/>
+  <rect x="220" y="298" width="130" height="54" class="proj"/>
+  <text x="285" y="108" text-anchor="middle" class="small">Linear W_q</text>
+  <text x="285" y="218" text-anchor="middle" class="small">Linear W_k</text>
+  <text x="285" y="328" text-anchor="middle" class="small">Linear W_v</text>
+
+  <rect x="425" y="75" width="185" height="70" class="head"/>
+  <rect x="425" y="180" width="185" height="70" class="head"/>
+  <rect x="425" y="285" width="185" height="70" class="head"/>
+  <text x="517" y="104" text-anchor="middle" class="small">Head 1 Attention</text>
+  <text x="517" y="124" text-anchor="middle" class="tiny">softmax(QK^T / sqrt(d_k))V</text>
+  <text x="517" y="209" text-anchor="middle" class="small">Head 2 Attention</text>
+  <text x="517" y="229" text-anchor="middle" class="tiny">softmax(QK^T / sqrt(d_k))V</text>
+  <text x="517" y="314" text-anchor="middle" class="small">Head h Attention</text>
+  <text x="517" y="334" text-anchor="middle" class="tiny">parallel attention heads</text>
+
+  <rect x="665" y="160" width="120" height="80" class="box"/>
+  <text x="725" y="194" text-anchor="middle" class="small">Concat</text>
+  <text x="725" y="216" text-anchor="middle" class="tiny">all heads</text>
+
+  <rect x="820" y="160" width="55" height="80" class="proj"/>
+  <text x="848" y="194" text-anchor="middle" class="small">W_o</text>
+  <text x="848" y="216" text-anchor="middle" class="tiny">out</text>
+
+  <path d="M153 105 H220" class="arrow"/>
+  <path d="M153 215 H220" class="arrow"/>
+  <path d="M153 325 H220" class="arrow"/>
+  <path d="M350 105 H425" class="arrow"/>
+  <path d="M350 215 H425" class="arrow"/>
+  <path d="M350 325 H425" class="arrow"/>
+  <path d="M610 110 C640 110 640 200 665 200" class="arrow"/>
+  <path d="M610 215 H665" class="arrow"/>
+  <path d="M610 320 C640 320 640 200 665 200" class="arrow"/>
+  <path d="M785 200 H820" class="arrow"/>
+  <path d="M875 200 H895" class="arrow"/>
+</svg>

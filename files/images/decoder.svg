@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="620" viewBox="0 0 760 620" role="img" aria-labelledby="title desc">
+  <title id="title">Transformer decoder layer</title>
+  <desc id="desc">A decoder layer applies masked self-attention, encoder-decoder cross-attention, and feed-forward network with residual connections and layer normalization.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#334155"/>
+    </marker>
+    <style>
+      text { font-family: Arial, sans-serif; fill: #111827; }
+      .box { fill: #f8fafc; stroke: #334155; stroke-width: 2; rx: 10; }
+      .attn { fill: #e0f2fe; stroke: #0369a1; stroke-width: 2; rx: 10; }
+      .cross { fill: #ede9fe; stroke: #6d28d9; stroke-width: 2; rx: 10; }
+      .ffn { fill: #ecfdf5; stroke: #047857; stroke-width: 2; rx: 10; }
+      .norm { fill: #fef3c7; stroke: #b45309; stroke-width: 2; rx: 10; }
+      .arrow { stroke: #334155; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .residual { stroke: #64748b; stroke-width: 2; stroke-dasharray: 6 5; fill: none; marker-end: url(#arrow); }
+      .label { font-size: 18px; font-weight: 700; }
+      .small { font-size: 14px; }
+      .tiny { font-size: 12px; fill: #475569; }
+    </style>
+  </defs>
+
+  <text x="380" y="35" text-anchor="middle" class="label">Decoder Layer</text>
+
+  <rect x="280" y="65" width="200" height="48" class="box"/>
+  <text x="380" y="96" text-anchor="middle" class="small">Target Embeddings</text>
+
+  <rect x="255" y="145" width="250" height="62" class="attn"/>
+  <text x="380" y="171" text-anchor="middle" class="small">Masked Self-Attention</text>
+  <text x="380" y="191" text-anchor="middle" class="tiny">target mask prevents lookahead</text>
+
+  <rect x="265" y="240" width="230" height="50" class="norm"/>
+  <text x="380" y="271" text-anchor="middle" class="small">Add and LayerNorm</text>
+
+  <rect x="255" y="325" width="250" height="62" class="cross"/>
+  <text x="380" y="351" text-anchor="middle" class="small">Cross-Attention</text>
+  <text x="380" y="371" text-anchor="middle" class="tiny">Q from decoder, K/V from encoder</text>
+
+  <rect x="265" y="420" width="230" height="50" class="norm"/>
+  <text x="380" y="451" text-anchor="middle" class="small">Add and LayerNorm</text>
+
+  <rect x="255" y="505" width="250" height="58" class="ffn"/>
+  <text x="380" y="531" text-anchor="middle" class="small">Position-wise Feed Forward</text>
+  <text x="380" y="550" text-anchor="middle" class="tiny">Linear, ReLU, Linear</text>
+
+  <rect x="555" y="315" width="155" height="82" class="box"/>
+  <text x="632" y="349" text-anchor="middle" class="small">Encoder Output</text>
+  <text x="632" y="371" text-anchor="middle" class="tiny">keys and values</text>
+
+  <path d="M380 113 V145" class="arrow"/>
+  <path d="M380 207 V240" class="arrow"/>
+  <path d="M380 290 V325" class="arrow"/>
+  <path d="M380 387 V420" class="arrow"/>
+  <path d="M380 470 V505" class="arrow"/>
+  <path d="M555 356 H505" class="arrow"/>
+
+  <path d="M480 89 C625 89 625 265 495 265" class="residual"/>
+  <path d="M495 265 C625 265 625 445 495 445" class="residual"/>
+  <path d="M495 445 C625 445 625 535 505 535" class="residual"/>
+</svg>

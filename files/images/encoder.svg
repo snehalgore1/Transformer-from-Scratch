@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="520" viewBox="0 0 720 520" role="img" aria-labelledby="title desc">
+  <title id="title">Transformer encoder layer</title>
+  <desc id="desc">An encoder layer applies self-attention, residual connection, layer normalization, feed-forward network, residual connection, and layer normalization.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#334155"/>
+    </marker>
+    <style>
+      text { font-family: Arial, sans-serif; fill: #111827; }
+      .box { fill: #f8fafc; stroke: #334155; stroke-width: 2; rx: 10; }
+      .attn { fill: #e0f2fe; stroke: #0369a1; stroke-width: 2; rx: 10; }
+      .ffn { fill: #ecfdf5; stroke: #047857; stroke-width: 2; rx: 10; }
+      .norm { fill: #fef3c7; stroke: #b45309; stroke-width: 2; rx: 10; }
+      .arrow { stroke: #334155; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .residual { stroke: #64748b; stroke-width: 2; stroke-dasharray: 6 5; fill: none; marker-end: url(#arrow); }
+      .label { font-size: 18px; font-weight: 700; }
+      .small { font-size: 14px; }
+      .tiny { font-size: 12px; fill: #475569; }
+    </style>
+  </defs>
+
+  <text x="360" y="35" text-anchor="middle" class="label">Encoder Layer</text>
+
+  <rect x="260" y="70" width="200" height="50" class="box"/>
+  <text x="360" y="101" text-anchor="middle" class="small">Input Embeddings</text>
+
+  <rect x="240" y="160" width="240" height="65" class="attn"/>
+  <text x="360" y="188" text-anchor="middle" class="small">Multi-Head Self-Attention</text>
+  <text x="360" y="208" text-anchor="middle" class="tiny">Q = K = V = x</text>
+
+  <rect x="245" y="265" width="230" height="55" class="norm"/>
+  <text x="360" y="287" text-anchor="middle" class="small">Add and LayerNorm</text>
+  <text x="360" y="307" text-anchor="middle" class="tiny">residual + dropout</text>
+
+  <rect x="240" y="360" width="240" height="60" class="ffn"/>
+  <text x="360" y="386" text-anchor="middle" class="small">Position-wise Feed Forward</text>
+  <text x="360" y="406" text-anchor="middle" class="tiny">Linear, ReLU, Linear</text>
+
+  <rect x="245" y="455" width="230" height="50" class="norm"/>
+  <text x="360" y="486" text-anchor="middle" class="small">Add and LayerNorm</text>
+
+  <path d="M360 120 V160" class="arrow"/>
+  <path d="M360 225 V265" class="arrow"/>
+  <path d="M360 320 V360" class="arrow"/>
+  <path d="M360 420 V455" class="arrow"/>
+
+  <path d="M460 95 C595 95 595 293 475 293" class="residual"/>
+  <text x="570" y="178" text-anchor="middle" class="tiny">residual</text>
+  <path d="M475 293 C600 293 600 480 475 480" class="residual"/>
+  <text x="585" y="388" text-anchor="middle" class="tiny">residual</text>
+</svg>
